@@ -33,7 +33,7 @@ minijinja = { version = "3.1.0", default-features = false, features = [
   "std_collections",
   "speedups",
 ] }
-octocrab = { version = "0.54.9", default-features = false, features = [
+octocrab = { version = "0.55.0", default-features = false, features = [
   "jwt-rust-crypto",
 ] }
 pep440_rs = "0.7.3"
