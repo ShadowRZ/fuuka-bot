@@ -58,8 +58,8 @@ tower-http = { version = "0.7.1", features = [
   "map-response-body",
   "util",
 ] }
-tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", features = [
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = [
   "env-filter",
   "parking_lot",
 ] }
