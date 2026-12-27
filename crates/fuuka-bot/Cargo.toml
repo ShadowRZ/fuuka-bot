@@ -39,7 +39,7 @@ octocrab = { version = "0.55.6", default-features = false, features = [
 pep440_rs = "0.7.3"
 pin-project-lite = "0.2.19"
 regex = "1.13.2"
-rpassword = { version = "7.5.5" }
+rpassword = { version = "8.0.0" }
 secrecy.workspace = true
 serde.workspace = true
 serde-bool = "0.1.6"
