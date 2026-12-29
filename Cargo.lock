@@ -974,9 +974,9 @@ dependencies = [
 
 [[package]]
 name = "decancer"
-version = "3.3.3"
+version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a9244323129647178bf41ac861a2cdb9d9c81b9b09d3d0d1de9cd302b33b8a1d"
+checksum = "ee463b42fe8bd8b7821940bc2ceec841fb521b97380120fec2cbe91ec81d1579"
 
 [[package]]
 name = "delegate-display"
@@ -1401,6 +1401,16 @@ name = "formatx"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c59d4b42303d6fdd5f2e058d7a420103752ec6c4bf260c08abd86a14ea5223a3"
+
+[[package]]
+name = "fs4"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
+dependencies = [
+ "rustix",
+ "windows-sys 0.101.0",
+]
 
 [[package]]
 name = "futf"
@@ -1836,12 +1846,13 @@ dependencies = [
 
 [[package]]
 name = "hpke"
-version = "0.14.1"
+version = "0.15.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5324110b02044183df000f0bd7d2d7e61f1000631508627e77f63983b6fdffb"
+checksum = "3b4701beb608543585b5bfe6bb8e8b3cad9ed9164146917f438d40bd02878b38"
 dependencies = [
  "aead",
  "chacha20poly1305",
+ "curve25519-dalek 5.1.1",
  "getrandom 0.4.4",
  "hkdf 0.13.0",
  "hybrid-array",
@@ -2474,9 +2485,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libsqlite3-sys"
-version = "0.39.1"
+version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+checksum = "b06e69070b7e12262b0cd90832f0a7396f142a2b330181255562decf9f0c6215"
 dependencies = [
  "cc",
  "pkg-config",
@@ -2699,8 +2710,8 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "anyhow",
  "anymap3",
@@ -2752,8 +2763,8 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk-base"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "as_variant",
  "async-trait",
@@ -2780,8 +2791,8 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk-common"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "eyeball-im",
  "futures-core",
@@ -2803,8 +2814,8 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk-crypto"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "aes",
  "as_variant",
@@ -2841,8 +2852,8 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk-indexeddb"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -2850,8 +2861,9 @@ dependencies = [
  "getrandom 0.4.4",
  "gloo-utils",
  "hkdf 0.13.0",
+ "itertools",
  "js-sys",
- "matrix-sdk-base",
+ "matrix-sdk-common",
  "matrix-sdk-crypto",
  "matrix-sdk-store-encryption",
  "matrix_indexed_db_futures",
@@ -2873,16 +2885,18 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk-sqlite"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "as_variant",
  "async-trait",
  "base64 0.23.1",
  "deadpool",
  "deadpool-sync",
+ "fs4",
  "itertools",
  "matrix-sdk-base",
+ "matrix-sdk-common",
  "matrix-sdk-crypto",
  "matrix-sdk-store-encryption",
  "num_cpus",
@@ -2901,13 +2915,12 @@ dependencies = [
 
 [[package]]
 name = "matrix-sdk-store-encryption"
-version = "0.19.1"
-source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=f4a94ad6141846f9ddaa8be5117260d1311196b9#f4a94ad6141846f9ddaa8be5117260d1311196b9"
+version = "0.21.0"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=760b18645c2f97d95d2c878ecf7e2cdea8ce04bc#760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 dependencies = [
  "base64 0.23.1",
  "blake3",
  "chacha20poly1305",
- "getrandom 0.4.4",
  "hkdf 0.13.0",
  "hmac 0.13.0",
  "pbkdf2",
@@ -3956,8 +3969,9 @@ dependencies = [
 
 [[package]]
 name = "ruma"
-version = "0.17.2"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7b23460f628d871a98817fb3464137a0ca4fe3ca0eb4c208af763e8197ceb46b"
 dependencies = [
  "assign",
  "js_int",
@@ -3973,8 +3987,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-client-api"
-version = "0.25.2"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.26.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b5683c0721fbb60a312a3800750a5fcd771989ae114a1c7db9057d5aa5520b0"
 dependencies = [
  "as_variant",
  "assign",
@@ -3995,8 +4010,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-common"
-version = "0.20.2"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.21.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "74abf470717970204715ca459e6262bfa2914661742a1b76666d393c302a67b7"
 dependencies = [
  "as_variant",
  "base64 0.23.1",
@@ -4028,8 +4044,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-events"
-version = "0.35.2"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.36.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1d67250468a5e7395ec8f24ab0f7e582ac1c7405272a6c0bbdc387f7172684e9"
 dependencies = [
  "as_variant",
  "indexmap",
@@ -4049,8 +4066,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-federation-api"
-version = "0.16.1"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e9d8d98d10fdecbfc006d67c38b1e5f7c4568f6ffb151298227543353532a459"
 dependencies = [
  "http",
  "http-auth",
@@ -4069,8 +4087,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-html"
-version = "0.9.0"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f430da060178156ce1ef19cb77d7144a3d120455607696343fa24449a2f3d7b"
 dependencies = [
  "as_variant",
  "html5ever 0.39.0",
@@ -4080,8 +4099,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-identifiers-validation"
-version = "0.14.0"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.14.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "298498dd2676dc94ffb81649531a37984ec21788cb1735c2ea9c85cbfa462247"
 dependencies = [
  "js_int",
  "thiserror 2.0.26",
@@ -4089,8 +4109,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-macros"
-version = "0.20.2"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.20.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4625d3bef3388bc04377ba9fa2fcb81d12ddc001047b5f2f52be7aa58651e15"
 dependencies = [
  "as_variant",
  "cfg-if",
@@ -4105,8 +4126,9 @@ dependencies = [
 
 [[package]]
 name = "ruma-signatures"
-version = "0.22.1"
-source = "git+https://github.com/ruma/ruma?rev=c514595056812f45753b2ec1a823c33bafce6b7f#c514595056812f45753b2ec1a823c33bafce6b7f"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dbacddc59e931d0349bdee7de3d4eb26135b83461b03e21df27994d6f421682c"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek 3.0.0",
@@ -4121,9 +4143,9 @@ dependencies = [
 
 [[package]]
 name = "rusqlite"
-version = "0.41.1"
+version = "0.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+checksum = "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba"
 dependencies = [
  "bitflags",
  "fallible-iterator",
@@ -5415,9 +5437,9 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vodozemac"
-version = "0.11.2"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cafdb6875115a436251b280d741286a9cec7fc4daab0588ea26481dd8e2bab2f"
+checksum = "141746cd3ef502533da3937f1cab5290e88f3c7331d195da8f222ccf5e2dc6ce"
 dependencies = [
  "aes",
  "arrayvec",

@@ -77,7 +77,7 @@ features = [
   "unstable-msc4426",
 ]
 git = "https://github.com/matrix-org/matrix-rust-sdk"
-rev = "f4a94ad6141846f9ddaa8be5117260d1311196b9"
+rev = "760b18645c2f97d95d2c878ecf7e2cdea8ce04bc"
 
 [dependencies.reqwest]
 default-features = false
