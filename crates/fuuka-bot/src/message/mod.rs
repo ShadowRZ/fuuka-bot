@@ -1,6 +1,8 @@
 use clap::Parser;
+use matrix_sdk::event_handler::RawEvent;
 use matrix_sdk::ruma::OwnedServerName;
 use matrix_sdk::ruma::OwnedUserId;
+use matrix_sdk::ruma::serde::Raw;
 use matrix_sdk::{
     Room, RoomState,
     event_handler::Ctx,
@@ -10,6 +12,8 @@ use matrix_sdk::{
     },
 };
 use url::Url;
+
+use crate::matrix::pmp::PerMessageProfile;
 
 pub mod command;
 pub mod jerryxiao;
@@ -30,6 +34,7 @@ pub async fn on_sync_message(
     room: Room,
     client: matrix_sdk::Client,
     context: Ctx<crate::Context>,
+    raw: RawEvent,
 ) {
     // It should be a joined room.
     if room.state() != RoomState::Joined {
@@ -43,9 +48,10 @@ pub async fn on_sync_message(
 
     let room_id = room.room_id().to_owned();
     let ev = ev.into_full_event(room_id);
+    let raw = matrix_sdk::ruma::serde::Raw::<OriginalSyncRoomMessageEvent>::from_json(raw.0);
 
     tokio::spawn(async move {
-        let result = process(&ev, &room, &context).await;
+        let result = process(&ev, &room, &context, &raw).await;
 
         if let Err(e) = result {
             send_error_content(&room, e, &ev).await;
@@ -83,10 +89,29 @@ async fn process(
     ev: &OriginalRoomMessageEvent,
     room: &Room,
     context: &Ctx<crate::Context>,
+    raw: &Raw<OriginalSyncRoomMessageEvent>,
 ) -> anyhow::Result<()> {
     let prefix = &context.prefix;
+    let content = raw
+        .get_field::<Raw<RoomMessageEventContent>>("content")
+        .expect("m.room.message content deserialization should succeed")
+        .expect("m.room.message event should have content");
     use matrix_sdk::ruma::events::room::message::sanitize::remove_plain_reply_fallback;
-    let body = remove_plain_reply_fallback(ev.content.body()).trim();
+    let body = match content.get_field::<PerMessageProfile>("com.beeper.per_message_profile")? {
+        Some(PerMessageProfile {
+            has_fallback: true,
+            displayname: Some(displayname),
+            ..
+        }) => {
+            let prefix = format!("{displayname}:");
+            remove_plain_reply_fallback(ev.content.body())
+                .trim()
+                .strip_prefix(&prefix)
+                .unwrap_or_default()
+                .trim()
+        }
+        _ => remove_plain_reply_fallback(ev.content.body()).trim(),
+    };
 
     if let Some(content) = body.strip_prefix(prefix) {
         let content = content.trim();
