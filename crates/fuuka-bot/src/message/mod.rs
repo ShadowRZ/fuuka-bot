@@ -122,7 +122,10 @@ async fn process(
             Ok(args) => self::command::process(ev, room, context, args).await?,
             Err(e) => {
                 let text = e.render().to_string();
-                let body = RoomMessageEventContent::text_plain(text).make_reply_to(
+                let html = format!(
+                    "<p>A more nicely formatted version of help is avaliable at <a href = \"https://shadowrz.github.io/fuuka-bot/commands.html\">https://shadowrz.github.io/fuuka-bot/commands.html</a>.</p><pre><code>{text}</code></pre>"
+                );
+                let body = RoomMessageEventContent::text_html(text, html).make_reply_to(
                     ev,
                     ForwardThread::No,
                     AddMentions::Yes,
@@ -146,8 +149,7 @@ async fn process(
 #[command(
     disable_help_flag = true,
     arg_required_else_help = true,
-    multicall = true,
-    before_help = HELP_TEXT,
+    multicall = true
 )]
 pub enum Args {
     /// Print info about the bot.
