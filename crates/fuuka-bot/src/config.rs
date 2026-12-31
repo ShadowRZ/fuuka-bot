@@ -331,7 +331,7 @@ impl TryFrom<String> for RepositoryParts {
 impl TagTriggers {
     pub fn check_for_tag_triggers(
         &self,
-        tags: &pixiv_ajax_api::illust::IllustTagsInfo,
+        tags: &fuuka_bot_services::pixiv::illust::IllustTagsInfo,
         room_id: &RoomId,
     ) -> Option<&str> {
         if let Some(infos) = self.room_scoped_config.get(room_id) {

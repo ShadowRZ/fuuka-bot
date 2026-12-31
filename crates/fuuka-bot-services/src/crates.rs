@@ -1,16 +1,9 @@
 use bytes::Bytes;
-use futures_core::future::BoxFuture;
-use http_body_util::BodyExt;
+use http_body_util::BodyExt as _;
 use serde::Deserialize;
-use tower::Service;
-use tower::{BoxError, ServiceExt, buffer::Buffer, util::BoxService};
+use tower::{BoxError, Service as _, ServiceExt as _};
 
-type BoxBody = http_body_util::combinators::BoxBody<Bytes, crate::Error>;
-
-pub type Result<T> = std::result::Result<T, crate::Error>;
-
-pub type CratesService =
-    Buffer<http::Request<BoxBody>, BoxFuture<'static, Result<http::Response<BoxBody>>>>;
+use crate::{BoxBody, Error, HttpService};
 
 #[derive(Deserialize, Debug, Clone)]
 #[allow(missing_docs)]
@@ -57,7 +50,7 @@ pub struct CrateVersion {
 #[derive(Clone)]
 pub struct CratesClient {
     base_url: http::Uri,
-    service: CratesService,
+    service: HttpService,
 }
 
 impl CratesClient {
@@ -69,10 +62,7 @@ impl CratesClient {
         S::Future: Send + 'static,
         S::Error: Into<BoxError>,
     {
-        let service = Buffer::new(
-            BoxService::new(service.map_err(|e| Error::Service(e.into()))),
-            1024,
-        );
+        let service = HttpService::new(service);
 
         Self { service, base_url }
     }
@@ -95,6 +85,7 @@ impl CratesClient {
             .map_err(Error::Http)?;
         let mut service = self.service.clone();
         let response = service
+            .inner
             .ready()
             .await
             .map_err(Error::Service)?
@@ -113,7 +104,9 @@ impl CratesClient {
             let response = response.inner.unwrap();
             Ok(serde_path_to_error::deserialize(response).map_err(Error::Json)?)
         } else {
-            Err(Error::ServerError(response.errors[0].detail.clone()))
+            Err(Error::Other(
+                ServerError(response.errors[0].detail.clone()).into(),
+            ))
         }
     }
 }
@@ -132,17 +125,5 @@ struct InnerResponse {
 }
 
 #[derive(thiserror::Error, Debug)]
-pub enum Error {
-    #[error("HTTP Error")]
-    Http(#[source] http::Error),
-    #[error("Failed to convert data into response as it's not in UTF-8")]
-    InvalidUtf8(#[source] std::string::FromUtf8Error),
-    #[error("Invalid JSON")]
-    Json(#[source] serde_path_to_error::Error<serde_json::Error>),
-    #[error("Error while queuing client for request")]
-    Service(#[source] BoxError),
-    #[error("{0}")]
-    ServerError(String),
-    #[error(transparent)]
-    Other(#[from] BoxError),
-}
+#[error("{0}")]
+struct ServerError(String);

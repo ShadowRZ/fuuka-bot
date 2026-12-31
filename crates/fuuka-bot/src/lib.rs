@@ -32,12 +32,12 @@ use crate::services::github::pr_tracker::streams::CronStream;
 pub use crate::traits::*;
 
 use fuuka_bot_args::clap::{self, Parser};
+use fuuka_bot_services::pixiv::PixivClient;
 use matrix_sdk::authentication::matrix::MatrixSession;
 use matrix_sdk::config::RequestConfig;
 use matrix_sdk::config::SyncSettings;
 use matrix_sdk::ruma::OwnedUserId;
 use matrix_sdk::ruma::presence::PresenceState;
-use pixiv_ajax_api::PixivClient;
 use std::str::FromStr;
 use std::sync::Arc;
 use std::time::Duration;
@@ -66,8 +66,8 @@ pub struct Context {
     pub admin_user: Option<OwnedUserId>,
     pub http: reqwest::Client,
     pub resolver: Arc<hickory_resolver::TokioResolver>,
-    pub hitokoto: hitokoto_api::HitokotoClient,
-    pub crates: crates_api::CratesClient,
+    pub hitokoto: fuuka_bot_services::hitokoto::HitokotoClient,
+    pub crates: fuuka_bot_services::crates::CratesClient,
     pub media_proxy: Option<MediaProxy>,
     pub pixiv: Option<(Arc<PixivClient>, Arc<crate::services::pixiv::Context>)>,
     pub features: FeaturesConfig,
@@ -280,7 +280,7 @@ impl Client {
                 })
                 .layer(crate::middleware::reqwest::ReqwestLayer)
                 .service(http.clone());
-            hitokoto_api::HitokotoClient::new(service, base_url)
+            fuuka_bot_services::hitokoto::HitokotoClient::new(service, base_url)
         };
         let crates = {
             use http_body_util::BodyExt;
@@ -297,7 +297,7 @@ impl Client {
                 })
                 .layer(crate::middleware::reqwest::ReqwestLayer)
                 .service(http.clone());
-            crates_api::CratesClient::new(service, base_url)
+            fuuka_bot_services::crates::CratesClient::new(service, base_url)
         };
         let resolver = Arc::new(hickory_resolver::TokioResolver::builder_tokio()?.build()?);
 

@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::common::{AIType, Restriction};
+use super::common::{AIType, Restriction};
 
 /// Illust info.
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -11,7 +11,7 @@ use crate::common::{AIType, Restriction};
 #[non_exhaustive]
 pub struct IllustInfo {
     /// The ID of the illust.
-    #[serde(with = "crate::serde::from_str")]
+    #[serde(with = "super::serde::from_str")]
     pub id: u64,
     /// The title of the illust.
     pub title: String,
@@ -20,9 +20,9 @@ pub struct IllustInfo {
     /// The type of the illust.
     pub illust_type: IllustType,
     /// The date the illust is created.
-    pub create_date: crate::DateTime,
+    pub create_date: super::DateTime,
     /// The date the illust is uploaded.
-    pub upload_date: crate::DateTime,
+    pub upload_date: super::DateTime,
     /// The restriction type for the illust.
     #[serde(rename = "xRestrict")]
     pub restriction: Restriction,
@@ -33,12 +33,12 @@ pub struct IllustInfo {
     /// The tags infomation of the illust.
     pub tags: IllustTagsInfo,
     /// The User ID of the author.
-    #[serde(with = "crate::serde::from_str")]
+    #[serde(with = "super::serde::from_str")]
     pub user_id: u64,
     /// The name of the author.
     pub user_name: String,
     /// All illust IDs by the same author.
-    #[serde(deserialize_with = "crate::serde::dict_key_as_vec::deserialize")]
+    #[serde(deserialize_with = "super::serde::dict_key_as_vec::deserialize")]
     pub user_illusts: Vec<u64>,
     /// Whether the account holder has liked the illust.
     #[serde(rename = "likeData")]
@@ -120,7 +120,7 @@ pub struct IllustImageUrls {
 #[non_exhaustive]
 pub struct IllustTagsInfo {
     /// The illust author ID.
-    #[serde(with = "crate::serde::from_str")]
+    #[serde(with = "super::serde::from_str")]
     pub author_id: u64,
     /// Whether the tags has been locked.
     pub is_locked: bool,
@@ -142,7 +142,7 @@ pub struct IllustTag {
     /// Whether this tag can be deleted.
     pub deletable: bool,
     /// The user ID of the tagger.
-    #[serde(default, with = "crate::serde::from_str::option")]
+    #[serde(default, with = "super::serde::from_str::option")]
     pub user_id: Option<u64>,
     /// The user name of the tagger.
     #[serde(default)]

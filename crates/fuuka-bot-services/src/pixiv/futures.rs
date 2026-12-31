@@ -6,7 +6,7 @@ use serde::de::DeserializeOwned;
 
 /// `IntoFuture` returned by many endpoints on [`crate::PixivClient`].
 pub struct GetRequest<'a, T: DeserializeOwned> {
-    pub(crate) client: &'a crate::PixivClient,
+    pub(crate) client: &'a super::PixivClient,
     pub(crate) path_and_query: Result<PathAndQuery, crate::Error>,
     pub(crate) lang: Option<String>,
     pub(crate) referrer: Result<HeaderValue, crate::Error>,
@@ -50,13 +50,15 @@ impl<'a, T: DeserializeOwned> IntoFuture for GetRequest<'a, T> {
                 path = path_and_query.path()
             ))
             .map_err(Into::<http::Error>::into)?;
-            let resp: crate::WrappedResponse<T> = client
+            let resp: super::WrappedResponse<T> = client
                 .get_with_referrer_internal(path_and_query, referrer?)
                 .await?;
 
             match resp {
-                crate::WrappedResponse::Error(error) => Err(crate::Error::PixivError(error)),
-                crate::WrappedResponse::Ok(value) => Ok(value),
+                super::WrappedResponse::Error(error) => {
+                    Err(crate::Error::Other(super::PixivError(error).into()))
+                }
+                super::WrappedResponse::Ok(value) => Ok(value),
             }
         })
     }

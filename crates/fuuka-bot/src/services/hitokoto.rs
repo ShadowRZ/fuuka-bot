@@ -1,6 +1,6 @@
 use matrix_sdk::ruma::events::room::message::RoomMessageEventContent;
 
-pub fn format(resp: hitokoto_api::Response) -> RoomMessageEventContent {
+pub fn format(resp: fuuka_bot_services::hitokoto::Response) -> RoomMessageEventContent {
     let from_who = resp.from_who.unwrap_or_default();
 
     RoomMessageEventContent::text_html(

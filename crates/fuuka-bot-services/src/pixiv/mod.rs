@@ -8,13 +8,15 @@ use std::{marker::PhantomData, str::FromStr};
 
 use ::serde::{Deserialize, Deserializer, Serialize, de::DeserializeOwned};
 use bytes::Bytes;
-use futures_core::{Stream, future::BoxFuture};
+use futures_core::Stream;
 use http::{HeaderValue, Response, Uri, uri::PathAndQuery};
 use http_body_util::BodyExt;
 use secrecy::{ExposeSecret, SecretString};
-use tower::{BoxError, Service, ServiceExt, buffer::Buffer, util::BoxService};
+use tower::{BoxError, Service, ServiceExt};
 
-use crate::{
+use crate::{BoxBody, Error, HttpService, Result};
+
+use self::{
     futures::GetRequest,
     illust::IllustInfo,
     ranking::{Ranking, RankingContent, RankingItem, RankingMode},
@@ -25,21 +27,13 @@ use crate::{
 #[serde(transparent)]
 pub struct DateTime(pub String);
 
-/// A `Result` alias where the `Err` case is `pixrs::Error`.
-pub type Result<T> = std::result::Result<T, crate::Error>;
-
-pub type BoxBody = http_body_util::combinators::BoxBody<Bytes, crate::Error>;
-
-type PixivService =
-    Buffer<http::Request<BoxBody>, BoxFuture<'static, Result<http::Response<BoxBody>>>>;
-
 static BASE_URL: &str = "https://www.pixiv.net";
 static USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36";
 
 #[derive(Clone)]
 pub struct PixivClient {
     token: SecretString,
-    service: PixivService,
+    service: HttpService,
 }
 
 impl PixivClient {
@@ -51,10 +45,7 @@ impl PixivClient {
         S::Future: Send + 'static,
         S::Error: Into<BoxError>,
     {
-        let service = Buffer::new(
-            BoxService::new(service.map_err(|e| Error::Service(e.into()))),
-            1024,
-        );
+        let service = HttpService::new(service);
 
         Self { service, token }
     }
@@ -87,7 +78,7 @@ impl PixivClient {
         let request = http::Request::builder()
             .uri(uri)
             .header(REFERER, referrer)
-            .header(USER_AGENT, crate::USER_AGENT)
+            .header(USER_AGENT, self::USER_AGENT)
             .header(COOKIE, cookie)
             .body(
                 http_body_util::Empty::<Bytes>::new()
@@ -97,6 +88,7 @@ impl PixivClient {
 
         let mut service = self.service.clone();
         service
+            .inner
             .ready()
             .await
             .map_err(Error::Service)?
@@ -362,37 +354,5 @@ impl<'de, T: DeserializeOwned> Deserialize<'de> for WrappedResponse<T> {
 }
 
 #[derive(thiserror::Error, Debug)]
-pub enum Error {
-    #[error("Failed to parse URI")]
-    UriParse,
-    #[error("HTTP Error")]
-    Http(
-        #[source]
-        #[from]
-        http::Error,
-    ),
-    #[error("Failed to convert data into response as it's not in UTF-8")]
-    InvalidUtf8(
-        #[source]
-        #[from]
-        std::string::FromUtf8Error,
-    ),
-    #[error("Invalid JSON")]
-    Json(
-        #[source]
-        #[from]
-        serde_path_to_error::Error<serde_json::Error>,
-    ),
-    #[error("Building query failed")]
-    BuildQuery(
-        #[source]
-        #[from]
-        serde_urlencoded::ser::Error,
-    ),
-    #[error("Error while queuing client for request")]
-    Service(#[source] BoxError),
-    #[error("{0}")]
-    PixivError(String),
-    #[error(transparent)]
-    Other(#[from] BoxError),
-}
+#[error("{0}")]
+struct PixivError(String);

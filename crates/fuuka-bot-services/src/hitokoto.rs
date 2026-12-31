@@ -3,22 +3,15 @@
 //! > 动漫也好、小说也好、网络也好，不论在哪里，我们总会看到有那么一两个句子能穿透你的心。我们把这些句子汇聚起来，形成一言网络，以传递更多的感动。如果可以，我们希望我们没有停止服务的那一天。
 //! >
 //! > 简单来说，一言指的就是一句话，可以是动漫中的台词，也可以是网络上的各种小段子。 或是感动，或是开心，有或是单纯的回忆。来到这里，留下你所喜欢的那一句句话，与大家分享，这就是一言存在的目的。
-use std::collections::BTreeSet;
-use std::str::FromStr;
+
+use std::{collections::BTreeSet, str::FromStr as _};
 
 use bytes::Bytes;
-use futures_core::future::BoxFuture;
-use http_body_util::BodyExt;
+use http_body_util::BodyExt as _;
 use serde::{Deserialize, Serialize};
-use tower::{BoxError, buffer::Buffer, util::BoxService};
-use tower::{Service, ServiceExt};
+use tower::{BoxError, Service as _, ServiceExt as _};
 
-type BoxBody = http_body_util::combinators::BoxBody<Bytes, crate::Error>;
-
-pub type Result<T> = std::result::Result<T, crate::Error>;
-
-pub type HitokotoService =
-    Buffer<http::Request<BoxBody>, BoxFuture<'static, Result<http::Response<BoxBody>>>>;
+use crate::{BoxBody, Error, HttpService};
 
 /// <https://developer.hitokoto.cn/sentence/#%E8%BF%94%E5%9B%9E%E4%BF%A1%E6%81%AF>
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -84,7 +77,7 @@ pub enum Type {
 #[derive(Clone)]
 pub struct HitokotoClient {
     base_url: http::Uri,
-    service: HitokotoService,
+    service: HttpService,
 }
 
 impl HitokotoClient {
@@ -96,10 +89,7 @@ impl HitokotoClient {
         S::Future: Send + 'static,
         S::Error: Into<BoxError>,
     {
-        let service = Buffer::new(
-            BoxService::new(service.map_err(|e| Error::Service(e.into()))),
-            1024,
-        );
+        let service = HttpService::new(service);
 
         Self { service, base_url }
     }
@@ -162,6 +152,7 @@ impl HitokotoClient {
 
         let mut service = self.service.clone();
         let response = service
+            .inner
             .ready()
             .await
             .map_err(Error::Service)?
@@ -177,22 +168,4 @@ impl HitokotoClient {
 
         Ok(response)
     }
-}
-
-#[derive(thiserror::Error, Debug)]
-pub enum Error {
-    #[error("Invalid URI")]
-    Uri(#[source] http::uri::InvalidUri),
-    #[error("Invalid URI")]
-    UriParts(#[source] http::uri::InvalidUriParts),
-    #[error("HTTP Error")]
-    Http(#[source] http::Error),
-    #[error("Failed to convert data into response as it's not in UTF-8")]
-    InvalidUtf8(#[source] std::string::FromUtf8Error),
-    #[error("Invalid JSON")]
-    Json(#[source] serde_path_to_error::Error<serde_json::Error>),
-    #[error("Error while queuing client for request")]
-    Service(#[source] BoxError),
-    #[error(transparent)]
-    Other(#[from] BoxError),
 }

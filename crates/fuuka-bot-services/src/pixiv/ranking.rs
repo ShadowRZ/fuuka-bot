@@ -5,9 +5,9 @@ use serde::{Deserialize, Serialize};
 #[non_exhaustive]
 pub struct Ranking {
     pub contents: Vec<RankingItem>,
-    #[serde(deserialize_with = "crate::serde::false_is_none::deserialize")]
+    #[serde(deserialize_with = "super::serde::false_is_none::deserialize")]
     pub prev: Option<u32>,
-    #[serde(deserialize_with = "crate::serde::false_is_none::deserialize")]
+    #[serde(deserialize_with = "super::serde::false_is_none::deserialize")]
     pub next: Option<u32>,
 }
 

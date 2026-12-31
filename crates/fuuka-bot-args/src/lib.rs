@@ -161,25 +161,6 @@ pub mod pixiv {
         FemaleR18,
         R18G,
     }
-
-    impl From<RankingMode> for pixiv_ajax_api::ranking::RankingMode {
-        fn from(value: RankingMode) -> Self {
-            match value {
-                RankingMode::Daily => Self::Daily,
-                RankingMode::Weekly => Self::Weekly,
-                RankingMode::Monthly => Self::Monthly,
-                RankingMode::Rookie => Self::Rookie,
-                RankingMode::Original => Self::Original,
-                RankingMode::Male => Self::Male,
-                RankingMode::Female => Self::Female,
-                RankingMode::DailyR18 => Self::DailyR18,
-                RankingMode::WeeklyR18 => Self::WeeklyR18,
-                RankingMode::MaleR18 => Self::MaleR18,
-                RankingMode::FemaleR18 => Self::FemaleR18,
-                RankingMode::R18G => Self::R18G,
-            }
-        }
-    }
 }
 
 pub mod bot {

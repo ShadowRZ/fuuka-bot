@@ -1,16 +1,22 @@
 [package]
-name = "crates-api"
-license = "MIT OR Apache-2.0"
-version = "0.1.0"
+name = "fuuka-bot-services"
+version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
+repository = "https://github.com/ShadowRZ/fuuka-bot"
+license = "MIT OR Apache-2.0"
 
 [dependencies]
+async-stream = "0.3.6"
 bytes.workspace = true
 futures-core.workspace = true
 http.workspace = true
 http-body-util.workspace = true
+secrecy.workspace = true
 serde.workspace = true
+serde-bool = "0.1.6"
 serde_json.workspace = true
 serde_path_to_error.workspace = true
+serde_urlencoded = "0.7.1"
 thiserror.workspace = true
 tower.workspace = true

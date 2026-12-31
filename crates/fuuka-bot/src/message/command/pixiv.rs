@@ -3,6 +3,7 @@ use fuuka_bot_args::pixiv::{PixivCommand, RankingMode};
 
 use crate::{Context, config::FeaturesConfig};
 use futures_util::{StreamExt, pin_mut};
+use fuuka_bot_services::pixiv::{PixivClient, ranking::RankingContent};
 use matrix_sdk::{
     Room,
     event_handler::Ctx,
@@ -10,7 +11,6 @@ use matrix_sdk::{
         AddMentions, ForwardThread, OriginalRoomMessageEvent, RoomMessageEventContent,
     },
 };
-use pixiv_ajax_api::{PixivClient, ranking::RankingContent};
 
 #[tracing::instrument(name = "pixiv", skip_all)]
 pub async fn process(
@@ -54,8 +54,25 @@ async fn format_ranking(
     pixiv: &PixivClient,
     ranking: RankingMode,
 ) -> anyhow::Result<RoomMessageEventContent> {
+    use fuuka_bot_services::pixiv::ranking::RankingMode as PixivRankingMode;
+
+    let ranking = match ranking {
+        RankingMode::Daily => PixivRankingMode::Daily,
+        RankingMode::Weekly => PixivRankingMode::Weekly,
+        RankingMode::Monthly => PixivRankingMode::Monthly,
+        RankingMode::Rookie => PixivRankingMode::Rookie,
+        RankingMode::Original => PixivRankingMode::Original,
+        RankingMode::Male => PixivRankingMode::Male,
+        RankingMode::Female => PixivRankingMode::Female,
+        RankingMode::DailyR18 => PixivRankingMode::DailyR18,
+        RankingMode::WeeklyR18 => PixivRankingMode::WeeklyR18,
+        RankingMode::MaleR18 => PixivRankingMode::MaleR18,
+        RankingMode::FemaleR18 => PixivRankingMode::FemaleR18,
+        RankingMode::R18G => PixivRankingMode::R18G,
+    };
+
     let resp = pixiv
-        .ranking_stream(ranking.into(), RankingContent::Illust, None)
+        .ranking_stream(ranking, RankingContent::Illust, None)
         .await
         .take(5);
     let mut body = String::from("Pixiv Ranking: (Illust/Daily)");
@@ -99,7 +116,7 @@ async fn format_ranking(
 async fn send_illust(
     ev: &OriginalRoomMessageEvent,
     room: &Room,
-    pixiv: &pixiv_ajax_api::PixivClient,
+    pixiv: &fuuka_bot_services::pixiv::PixivClient,
     http: &reqwest::Client,
     context: &crate::services::pixiv::Context,
     features: &FeaturesConfig,

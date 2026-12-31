@@ -1,5 +1,6 @@
 use std::str::FromStr;
 
+use fuuka_bot_services::pixiv::{common::Restriction, illust::IllustInfo};
 use matrix_sdk::ruma::events::{
     Mentions,
     room::message::{AddMentions, OriginalRoomMessageEvent, TextMessageEventContent},
@@ -11,7 +12,6 @@ use matrix_sdk::{
     ruma::RoomId,
 };
 use mime::Mime;
-use pixiv_ajax_api::{common::Restriction, illust::IllustInfo};
 
 pub fn format(
     resp: IllustInfo,
@@ -68,7 +68,7 @@ pub fn format(
 pub async fn send(
     ev: &OriginalRoomMessageEvent,
     room: &Room,
-    pixiv: &pixiv_ajax_api::PixivClient,
+    pixiv: &fuuka_bot_services::pixiv::PixivClient,
     http: &reqwest::Client,
     context: &super::Context,
     illust_id: i32,

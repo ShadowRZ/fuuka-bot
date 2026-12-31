@@ -749,21 +749,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "crates-api"
-version = "0.1.0"
-dependencies = [
- "bytes",
- "futures-core",
- "http",
- "http-body-util",
- "serde",
- "serde_json",
- "serde_path_to_error",
- "thiserror 2.0.26",
- "tower",
-]
-
-[[package]]
 name = "crc32fast"
 version = "1.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1517,7 +1502,6 @@ dependencies = [
  "anyhow",
  "axum",
  "bytes",
- "crates-api",
  "crc32fast",
  "cronchik",
  "fastrand",
@@ -1525,8 +1509,8 @@ dependencies = [
  "formatx",
  "futures-util",
  "fuuka-bot-args",
+ "fuuka-bot-services",
  "hickory-resolver",
- "hitokoto-api",
  "hmac 0.13.0",
  "html-compare-rs",
  "http",
@@ -1540,7 +1524,6 @@ dependencies = [
  "octocrab",
  "pep440_rs",
  "pin-project-lite",
- "pixiv-ajax-api",
  "pretty_assertions",
  "regex",
  "reqwest",
@@ -1570,7 +1553,25 @@ version = "0.5.1"
 dependencies = [
  "clap",
  "matrix-sdk",
- "pixiv-ajax-api",
+]
+
+[[package]]
+name = "fuuka-bot-services"
+version = "0.5.1"
+dependencies = [
+ "async-stream",
+ "bytes",
+ "futures-core",
+ "http",
+ "http-body-util",
+ "secrecy",
+ "serde",
+ "serde-bool",
+ "serde_json",
+ "serde_path_to_error",
+ "serde_urlencoded",
+ "thiserror 2.0.26",
+ "tower",
 ]
 
 [[package]]
@@ -1800,21 +1801,6 @@ dependencies = [
  "thiserror 2.0.26",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "hitokoto-api"
-version = "0.1.0"
-dependencies = [
- "bytes",
- "futures-core",
- "http",
- "http-body-util",
- "serde",
- "serde_json",
- "serde_path_to_error",
- "thiserror 2.0.26",
- "tower",
 ]
 
 [[package]]
@@ -3446,25 +3432,6 @@ name = "pin-project-lite"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
-
-[[package]]
-name = "pixiv-ajax-api"
-version = "0.1.0"
-dependencies = [
- "async-stream",
- "bytes",
- "futures-core",
- "http",
- "http-body-util",
- "secrecy",
- "serde",
- "serde-bool",
- "serde_json",
- "serde_path_to_error",
- "serde_urlencoded",
- "thiserror 2.0.26",
- "tower",
-]
 
 [[package]]
 name = "pkcs1"

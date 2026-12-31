@@ -9,6 +9,3 @@ license = "AGPL-3.0-or-later"
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
 matrix-sdk.workspace = true
-
-[dependencies.pixiv-ajax-api]
-path = "../pixiv-ajax-api"

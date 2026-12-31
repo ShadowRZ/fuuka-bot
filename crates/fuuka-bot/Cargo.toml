@@ -85,19 +85,8 @@ version = "0.13.5"
 [dependencies.fuuka-bot-args]
 path = "../fuuka-bot-args"
 
-# [dependencies.pixrs]
-# default-features = false
-# git = "https://github.com/ShadowRZ/pixrs"
-# rev = "42294c35e4deacbf49f98374b767dfae29bb38ea"
-
-[dependencies.crates-api]
-path = "../crates-api"
-
-[dependencies.hitokoto-api]
-path = "../hitokoto-api"
-
-[dependencies.pixiv-ajax-api]
-path = "../pixiv-ajax-api"
+[dependencies.fuuka-bot-services]
+path = "../fuuka-bot-services"
 
 [dev-dependencies]
 html-compare-rs = "=0.3.0"
