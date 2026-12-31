@@ -1,0 +1,14 @@
+[package]
+name = "fuuka-bot-args"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository = "https://github.com/ShadowRZ/fuuka-bot"
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+matrix-sdk.workspace = true
+
+[dependencies.pixiv-ajax-api]
+path = "../pixiv-ajax-api"

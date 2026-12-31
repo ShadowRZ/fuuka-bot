@@ -1,7 +1,5 @@
-use crate::{
-    Context,
-    message::profile::{Category, ResponseType},
-};
+use crate::Context;
+use fuuka_bot_args::profile::{Category, ResponseType};
 use matrix_sdk::{Room, event_handler::Ctx, ruma::events::room::message::OriginalRoomMessageEvent};
 
 #[tracing::instrument(name = "profile", skip_all, err)]

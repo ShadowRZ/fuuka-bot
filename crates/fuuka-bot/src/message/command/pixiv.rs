@@ -1,10 +1,7 @@
 use anyhow::Context as _;
+use fuuka_bot_args::pixiv::{PixivCommand, RankingMode};
 
-use crate::{
-    Context,
-    config::FeaturesConfig,
-    message::pixiv::{PixivCommand, RankingMode},
-};
+use crate::{Context, config::FeaturesConfig};
 use futures_util::{StreamExt, pin_mut};
 use matrix_sdk::{
     Room,

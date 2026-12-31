@@ -1,5 +1,6 @@
-use crate::{Context, RoomExt, message::bot::BotCommand};
+use crate::{Context, RoomExt};
 use file_format::FileFormat;
+use fuuka_bot_args::bot::BotCommand;
 use matrix_sdk::{
     Room,
     event_handler::Ctx,

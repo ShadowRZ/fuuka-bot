@@ -16,12 +16,10 @@ mod unignore;
 mod user_id;
 mod versions;
 
+use fuuka_bot_args::nixpkgs::NixpkgsCommand;
 use matrix_sdk::{Room, event_handler::Ctx, ruma::events::room::message::OriginalRoomMessageEvent};
 
-use crate::{
-    Context,
-    message::{Args, nixpkgs::NixpkgsCommand},
-};
+use crate::{Context, message::Args};
 
 #[tracing::instrument(name = "command", skip_all)]
 pub(super) async fn process(

@@ -1517,7 +1517,6 @@ dependencies = [
  "anyhow",
  "axum",
  "bytes",
- "clap",
  "crates-api",
  "crc32fast",
  "cronchik",
@@ -1525,6 +1524,7 @@ dependencies = [
  "file-format",
  "formatx",
  "futures-util",
+ "fuuka-bot-args",
  "hickory-resolver",
  "hitokoto-api",
  "hmac 0.13.0",
@@ -1562,6 +1562,15 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "url",
+]
+
+[[package]]
+name = "fuuka-bot-args"
+version = "0.5.1"
+dependencies = [
+ "clap",
+ "matrix-sdk",
+ "pixiv-ajax-api",
 ]
 
 [[package]]

@@ -31,7 +31,7 @@ pub use crate::media_proxy::MediaProxy;
 use crate::services::github::pr_tracker::streams::CronStream;
 pub use crate::traits::*;
 
-use clap::Parser;
+use fuuka_bot_args::clap::{self, Parser};
 use matrix_sdk::authentication::matrix::MatrixSession;
 use matrix_sdk::config::RequestConfig;
 use matrix_sdk::config::SyncSettings;
