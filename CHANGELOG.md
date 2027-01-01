@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.3] - 2027-01-01
+
+### Fixed
+- *(deps)* Update rust crate octocrab to 0.55.7 by @renovate[bot] in [#235](https://github.com/ShadowRZ/fuuka-bot/pull/235)
+- *(deps)* Update rust crate tokio to 1.55.1 by @renovate[bot] in [#231](https://github.com/ShadowRZ/fuuka-bot/pull/231)
+
+
 ## [0.5.2] - 2026-12-29
 
 ### Added
