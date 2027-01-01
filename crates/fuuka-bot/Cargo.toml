@@ -81,7 +81,7 @@ workspace = true
 [dependencies.reqwest]
 default-features = false
 features = ["gzip", "brotli", "deflate", "json"]
-version = "0.13.5"
+version = "0.13.6"
 
 [dependencies.fuuka-bot-args]
 path = "../fuuka-bot-args"
