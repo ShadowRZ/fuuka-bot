@@ -1513,6 +1513,7 @@ dependencies = [
  "hickory-resolver",
  "hmac 0.13.0",
  "html-compare-rs",
+ "html-escape",
  "http",
  "http-body",
  "http-body-util",
@@ -1868,6 +1869,12 @@ dependencies = [
  "scraper",
  "thiserror 2.0.26",
 ]
+
+[[package]]
+name = "html-escape"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d45ed4d99334da2a2f221504e8ffc8ad09baf2a452b154465a976bfde697b004"
 
 [[package]]
 name = "html5ever"

@@ -113,7 +113,8 @@ async fn process(
             Err(e) => {
                 let text = e.render().to_string();
                 let html = format!(
-                    "<p>A more nicely formatted version of help is avaliable at <a href = \"https://shadowrz.github.io/fuuka-bot/commands.html\">https://shadowrz.github.io/fuuka-bot/commands.html</a>.</p><pre><code>{text}</code></pre>"
+                    "<p>A more nicely formatted version of help is avaliable at <a href = \"https://shadowrz.github.io/fuuka-bot/commands.html\">https://shadowrz.github.io/fuuka-bot/commands.html</a>.</p><pre><code>{text}</code></pre>",
+                    text = html_escape::encode_text(&text)
                 );
                 let body = RoomMessageEventContent::text_html(text, html).make_reply_to(
                     ev,
