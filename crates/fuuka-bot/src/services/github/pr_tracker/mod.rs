@@ -1,3 +1,4 @@
+use std::sync::Arc;
 use std::{borrow::Cow, collections::BTreeMap};
 
 use matrix_sdk::ruma::OwnedRoomId;
@@ -102,36 +103,43 @@ pub(crate) async fn track(
         return;
     };
 
+    let next_branches = Arc::new({
+        let mut next_branches = context.pr_tracker.next_branches(&repository, &base);
+        next_branches.insert(0, base);
+
+        next_branches
+    });
+
     loop {
         cron.wait_for_next_tick().await;
 
-        tracing::debug!(
-            "Starting a next track at {owner}/{repo}#{pr_number}",
-            owner = &repository.owner,
-            repo = &repository.repo
-        );
+        for branch in next_branches.clone().as_ref() {
+            tracing::debug!(
+                "Starting a next track at {owner}/{repo}#{pr_number}, target branch: {branch}",
+                owner = &repository.owner,
+                repo = &repository.repo
+            );
 
-        let compare = context
-            .octocrab
-            .commits(&repository.owner, &repository.repo)
-            .compare(&base, &head)
-            .per_page(1)
-            .send()
-            .await;
-        match compare {
-            Ok(compare) => {
+            while let Ok(compare) = context
+                .octocrab
+                .commits(&repository.owner, &repository.repo)
+                .compare(branch, &head)
+                .per_page(1)
+                .send()
+                .await
+            {
                 let in_branch = matches!(
                     compare.status,
                     GithubCommitStatus::Behind | GithubCommitStatus::Identical
                 );
+
                 if in_branch {
-                    let head = head.clone();
                     if let Some(room) = client.get_room(&room_id)
                         && let Err(error) = room
                             .send_queue()
                             .send(
                                 RoomMessageEventContent::text_plain(format!(
-                                    "PR #{pr_number} is now in branch {base}!"
+                                    "PR #{pr_number} is now in branch {branch}!"
                                 ))
                                 .into(),
                             )
@@ -143,27 +151,9 @@ pub(crate) async fn track(
                         );
                     }
 
-                    let next_branches = context.pr_tracker.next_branches(&repository, &base);
-                    for branch in next_branches {
-                        let client = client.clone();
-                        let context = context.clone();
-                        let head = head.clone();
-                        let room_id = room_id.clone();
-                        let repository = repository.clone();
-                        tokio::task::spawn_local(async move {
-                            track(
-                                client, context, repository, room_id, pr_number, branch, head,
-                            )
-                            .await;
-                        });
-                    }
+                    break;
                 }
             }
-            Err(error) => tracing::warn!(
-                "Failed to compare {owner}/{repo}/{base}...{head}: {error}",
-                owner = &repository.owner,
-                repo = &repository.repo
-            ),
         }
     }
 }

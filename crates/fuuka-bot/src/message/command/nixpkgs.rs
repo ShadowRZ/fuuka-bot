@@ -1,5 +1,5 @@
 use anyhow::Context as _;
-use octocrab::models::commits::GithubCommitStatus;
+use octocrab::models::{IssueState, commits::GithubCommitStatus};
 
 use crate::{Context, config::RepositoryParts, services::github::Params};
 use matrix_sdk::{
@@ -101,13 +101,15 @@ pub async fn process(
 
     room.send(RoomMessageEventContent::text_html(
         format!(
-            "{track_or_not}PR #{pr_number}: {title} https://github.com/NixOS/nixpkgs/pull/{pr_number}{in_branches}",
+            "{track_or_not}{state}PR #{pr_number}: {title} https://github.com/NixOS/nixpkgs/pull/{pr_number}{in_branches}",
+            state = if result.state == Some(IssueState::Open) { "[Open] " } else { "" },
             track_or_not = if track { "Tracking " } else { "" },
             title = result.title.as_ref().unwrap(),
             in_branches = in_branches,
         ),
         format!(
-            "<p>{track_or_not}<a href='https://github.com/NixOS/nixpkgs/pull/{pr_number}'>PR #{pr_number}: {title}</a>{in_branches}",
+            "<p>{track_or_not}<a href='https://github.com/NixOS/nixpkgs/pull/{pr_number}'>{state}PR #{pr_number}: {title}</a>{in_branches}",
+            state = if result.state == Some(IssueState::Open) { "<b>[Open]</b> " } else { "" },
             track_or_not = if track { "Tracking " } else { "" },
             title = result.title.as_ref().unwrap(),
             in_branches = in_branches_html,
