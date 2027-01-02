@@ -103,23 +103,35 @@ pub(crate) async fn reset_cross_signing(client: &matrix_sdk::Client) -> anyhow::
                 use rpassword::read_password;
                 use std::io::Write;
 
-                print!("Enter password for resetting cross signing: ");
-                std::io::stdout().flush()?;
-                let password = read_password()?;
-                let mut password = uiaa::Password::new(
-                    uiaa::UserIdentifier::Matrix(client.user_id().unwrap().to_owned().into()),
-                    password,
-                );
+                let mut password = {
+                    let stdout = std::io::stdout();
+                    let mut guard = stdout.lock();
+                    // Lock stderr to prevent other things (like logs) from printing to stderr
+                    let _stderr = std::io::stderr().lock();
+                    let _ = write!(guard, "Enter password for resetting cross signing: ");
+                    guard.flush()?;
+                    let password = read_password()?;
+                    uiaa::Password::new(
+                        uiaa::UserIdentifier::Matrix(client.user_id().unwrap().to_owned().into()),
+                        password,
+                    )
+                };
                 password.session = Some(uiaa.session().to_string());
 
                 handle.auth(uiaa::AuthData::Password(password)).await?;
             }
             CrossSigningResetAuthType::OAuth(o) => {
-                println!(
+                use std::io::Write;
+
+                let stdout = std::io::stdout();
+                let mut guard = stdout.lock();
+                let _ = writeln!(
+                    guard,
                     "To reset your end-to-end encryption cross-signing identity, \
                             you first need to approve it at {}",
                     o.approval_url
                 );
+
                 handle.auth(o.as_auth_data()).await?;
             }
         }
@@ -134,9 +146,15 @@ pub(crate) async fn reset_cross_signing(client: &matrix_sdk::Client) -> anyhow::
 /// See [matrix_sdk::encryption::recovery::Recovery::recover] for more detail.
 pub(crate) async fn recover_cross_signing(client: &matrix_sdk::Client) -> anyhow::Result<()> {
     use rpassword::read_password;
+    use std::io::Write;
 
     let recovery = client.encryption().recovery();
-    print!("Enter recovery key for recovering cross signing: ");
+    let stdout = std::io::stdout();
+    let mut guard = stdout.lock();
+    // Lock stderr to prevent other things (like logs) from printing to stderr
+    let _stderr = std::io::stderr().lock();
+    let _ = write!(guard, "Enter recovery key for recovering cross signing: ");
+    guard.flush()?;
     let recovery_key = read_password()?;
     recovery.recover(&recovery_key).await?;
 
@@ -154,8 +172,8 @@ pub(crate) async fn create_secret_store(client: &matrix_sdk::Client) -> anyhow::
         .create_secret_store()
         .await?;
     let key = store.secret_storage_key();
-    println!("Your secret storage key is {key}, save it somewhere safe.");
     store.import_secrets().await?;
+    println!("Your secret storage key is {key}, save it somewhere safe.");
 
     Ok(())
 }
