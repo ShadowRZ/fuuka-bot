@@ -1497,7 +1497,7 @@ dependencies = [
 
 [[package]]
 name = "fuuka-bot"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "anyhow",
  "axum",
@@ -1550,7 +1550,7 @@ dependencies = [
 
 [[package]]
 name = "fuuka-bot-args"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "clap",
  "matrix-sdk",
@@ -1558,7 +1558,7 @@ dependencies = [
 
 [[package]]
 name = "fuuka-bot-services"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "async-stream",
  "bytes",
